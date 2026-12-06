@@ -1,0 +1,52 @@
+
+<hlm-sheet>
+    <span class="inline-flex gap-1 items-center">
+        @if (activeFilterCount() > 0) {
+            <hlm-badge>{{ activeFilterCount() }} filter(s)</hlm-badge>
+        }
+        <button hlmBtn size="icon" variant="outline" [disabled]="disabled()" hlmSheetTrigger side="bottom">
+            <ng-icon hlmIcon name="filter"></ng-icon>
+        </button>
+    </span>
+
+    <hlm-sheet-content *hlmSheetPortal="let ctx;">
+        <hlm-sheet-header>
+            <h3 hlmSheetTitle>Filter Expenses</h3>
+        </hlm-sheet-header>
+
+        <form class="flex flex-col p-4">
+
+            <div>
+                <p hlmFieldLabel>Filter by User</p>
+                <hlm-toggle-group type="multiple" variant="outline" spacing="2" [(value)]="selectedUsers">
+
+                    @for (user of context().users; track user.uid) {
+                        <button hlmToggleGroupItem [value]="user.uid">
+                            {{ user.givenName }} {{ user.familyName }}
+                        </button>
+                    }
+
+                </hlm-toggle-group>
+            </div>
+
+            <div>
+                <p hlmFieldLabel>Filter by Category</p>
+                <hlm-toggle-group type="multiple" variant="outline" spacing="2" [(value)]="selectedCategories">
+
+                    @for (category of context().categories; track category.guid) {
+                        <button hlmToggleGroupItem [value]="category.guid">
+                            {{ category.name }}
+                        </button>
+                    }
+
+                </hlm-toggle-group>
+            </div>
+
+        </form>
+
+        <hlm-sheet-footer>
+            <button hlmBtn variant="outline" (click)="clearFilter()">Reset Filters</button>
+            <button hlmBtn hlmSheetClose (click)="submitForm()">Apply Filters</button>
+        </hlm-sheet-footer>
+    </hlm-sheet-content>
+</hlm-sheet>

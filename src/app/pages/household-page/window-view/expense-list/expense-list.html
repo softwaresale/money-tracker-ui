@@ -1,16 +1,32 @@
 <div class="flex flex-col gap-1">
-    <p hlmLead>{{ title() }}</p>
-    <div class="flex flex-col gap-1">
-        @for (expense of expenses(); track expense.guid) {
-            <app-expense-item
-                [expense]="expense"
-                [showActions]="showActions()"
-                (deleteRequested)="requestExpenseDeletion(expense)"></app-expense-item>
-        }
-        @empty {
-            <div>
-                <p>No {{ title().toLowerCase() }} expenses recorded.</p>
-            </div>
+    <div class="flex justify-between">
+        <p hlmLead>{{ title() }}</p>
+        @if (filterContext(); as filterContextSnapshot) {
+            <app-expense-list-filter
+                [context]="filterContextSnapshot"
+                (filterChanged)="updateExpenseListFilter($event)"></app-expense-list-filter>
         }
     </div>
+
+    @if (hasExpenses()) {
+        <div class="flex flex-col gap-1">
+            @for (expense of filteredExpenses(); track expense.guid) {
+                <app-expense-item
+                    [expense]="expense"
+                    [showActions]="showActions()"
+                    (deleteRequested)="requestExpenseDeletion(expense)"></app-expense-item>
+            }
+            @empty {
+                <p>No expenses visible.</p>
+            }
+
+            @if (filteredOutItemCount() > 0) {
+                <p>{{ filteredOutItemCount() }} expenses hidden by filters.</p>
+            }
+        </div>
+    } @else {
+        <div>
+            <p>No {{ title().toLowerCase() }} expenses recorded.</p>
+        </div>
+    }
 </div>
