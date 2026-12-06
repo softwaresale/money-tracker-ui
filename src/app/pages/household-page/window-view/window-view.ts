@@ -13,6 +13,7 @@ import { ActionBox, ActionBoxAction } from "../../../shared/action-box/action-bo
 import { SummarySubpage } from "./summary-subpage/summary-subpage";
 import { toast } from '@spartan-ng/brain/sonner';
 import { GenericExpense } from '../../../shared/expense-item/generic-expense.model';
+import { ExpenseListFilterContext } from './expense-list/expense-list-filter/expense-list-filter.model';
 
 @Component({
   selector: 'app-window-view',
@@ -43,6 +44,17 @@ export class WindowView {
 
   protected readonly paid = computed(() => !!(this.expenseWindow().paidDate));
 
+  protected readonly variableExpenseFilterContext = computed<ExpenseListFilterContext>(() => {
+
+    const appUsers = this.expenseWindow().variableExpenses.map(expense => expense.paidBy);
+    const categories = this.expenseWindow().variableExpenses.map(expense => expense.category).filter(category => !!category);
+
+    return {
+      users: uniqueBy(appUsers, 'uid'),
+      categories: uniqueBy(categories, 'guid'),
+    };
+  });
+
   deleteVariableExpense(expense: VariableExpense | FixedExpenseInstance) {
     const deleteGuid = expense.guid;
     this.variableExpenseService.deleteVariableExpenseByGUID(deleteGuid).subscribe({
@@ -56,4 +68,17 @@ export class WindowView {
       }
     })
   }
+}
+
+function uniqueBy<T, K extends keyof T>(array: T[], key: K): T[] {
+  const seen = new Set<T[K]>();
+  return array.filter(item => {
+    const value = item[key];
+    if (seen.has(value)) {
+      return false;
+    }
+
+    seen.add(value);
+    return true;
+  });
 }

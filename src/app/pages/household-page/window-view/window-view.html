@@ -47,7 +47,7 @@
                     Add Expense
                 </a>
             </div>
-            <app-expense-list [expenses]="variableExpenses()" title="Variable Expenses" (expenseDeleteRequested)="deleteVariableExpense($event)"></app-expense-list>
+            <app-expense-list [expenses]="variableExpenses()" title="Variable Expenses" [filterContext]="variableExpenseFilterContext()" (expenseDeleteRequested)="deleteVariableExpense($event)"></app-expense-list>
         </div>
         
         <div hlmTabsContent="fixed" class="flex flex-col gap-4">
