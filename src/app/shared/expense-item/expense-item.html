@@ -2,7 +2,12 @@
 <hlm-item variant="outline">
     <hlm-item-content>
         <hlm-item-title>{{ expense().description }}</hlm-item-title>
-        <hlm-item-description>{{ expense().paidBy.givenName }} {{ expense().paidBy.familyName }}</hlm-item-description>
+        <hlm-item-description>
+            {{ expense().paidBy.givenName }} {{ expense().paidBy.familyName }}
+            @if (paidOnDate(); as paidOnDateSnapshot) {
+                &bullet; {{ paidOnDateSnapshot | date:'mediumDate' }}
+            }
+        </hlm-item-description>
     </hlm-item-content>
 
     <hlm-item-content class="items-end">

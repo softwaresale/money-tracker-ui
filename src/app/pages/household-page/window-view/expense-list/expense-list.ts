@@ -1,7 +1,7 @@
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { ExpenseItem } from '../../../../shared/expense-item/expense-item';
-import { FixedExpenseInstance, VariableExpense } from '@api-client';
 import { HlmLead } from '@spartan-ng/helm/typography';
+import { GenericExpense } from '../../../../shared/expense-item/generic-expense.model';
 
 @Component({
   selector: 'app-expense-list',
@@ -13,12 +13,12 @@ import { HlmLead } from '@spartan-ng/helm/typography';
 export class ExpenseList {
 
   readonly title = input.required<string>();
-  readonly expenses = input.required<(VariableExpense | FixedExpenseInstance)[]>();
+  readonly expenses = input.required<GenericExpense[]>();
   readonly showActions = input(true);
 
-  readonly expenseDeleteRequested = output<(VariableExpense | FixedExpenseInstance)>();
+  readonly expenseDeleteRequested = output<GenericExpense>();
 
-  requestExpenseDeletion(expense: VariableExpense | FixedExpenseInstance) { 
+  requestExpenseDeletion(expense: GenericExpense) { 
     this.expenseDeleteRequested.emit(expense);
   }
 }

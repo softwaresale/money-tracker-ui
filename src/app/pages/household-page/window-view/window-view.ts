@@ -12,6 +12,7 @@ import { HlmIcon } from "@spartan-ng/helm/icon";
 import { ActionBox, ActionBoxAction } from "../../../shared/action-box/action-box";
 import { SummarySubpage } from "./summary-subpage/summary-subpage";
 import { toast } from '@spartan-ng/brain/sonner';
+import { GenericExpense } from '../../../shared/expense-item/generic-expense.model';
 
 @Component({
   selector: 'app-window-view',
@@ -34,7 +35,9 @@ export class WindowView {
 
   readonly expenseWindow = input.required<ExpenseWindow>();
 
-  readonly variableExpenses = linkedSignal(() => this.expenseWindow().variableExpenses);
+  readonly variableExpenses = linkedSignal<GenericExpense[]>(() => this.expenseWindow().variableExpenses.map(expense => ({ type: 'variable', ...expense })));
+
+  readonly fixedExpenses = computed<GenericExpense[]>(() => this.expenseWindow().fixedExpenses.map(expense => ({ type: 'fixed', ...expense })));
   
   protected readonly windowId = computed(() => this.expenseWindow().guid);
 
