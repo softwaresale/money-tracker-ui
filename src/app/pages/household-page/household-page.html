@@ -73,7 +73,37 @@
                 </div>
                 
                 <hlm-sheet-footer>
-                    <span>Footer</span>
+                    <div class="flex flex-col gap-2">
+                        <p hlmFieldLabel>Theme</p>
+                        <hlm-toggle-group
+                            type="single"
+                            variant="outline"
+                            [nullable]="false"
+                            [value]="themePreference()"
+                            (valueChange)="setThemePreference($event)">
+                            <button
+                                hlmToggleGroupItem
+                                value="light"
+                                aria-label="Light mode"
+                                title="Light mode">
+                                <ng-icon hlmIcon name="sun"></ng-icon>
+                            </button>
+                            <button
+                                hlmToggleGroupItem
+                                value="dark"
+                                aria-label="Dark mode"
+                                title="Dark mode">
+                                <ng-icon hlmIcon name="moon"></ng-icon>
+                            </button>
+                            <button
+                                hlmToggleGroupItem
+                                value="system"
+                                aria-label="Use system default"
+                                title="Use system default">
+                                <ng-icon hlmIcon name="monitor"></ng-icon>
+                            </button>
+                        </hlm-toggle-group>
+                    </div>
                 </hlm-sheet-footer>
             </hlm-sheet-content>
         </hlm-sheet>

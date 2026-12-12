@@ -7,6 +7,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('moneytracker:preferences:theme');
+        var preference = stored ? stored.replace(/^"|"$/g, '') : 'system';
+        var prefersDark = typeof window.matchMedia === 'function'
+          && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = preference === 'dark' || (preference !== 'light' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (error) {
+        // Ignore storage or matchMedia errors and use the default light theme.
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
