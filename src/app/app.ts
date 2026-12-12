@@ -1,6 +1,7 @@
-import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HlmToasterImports } from '@spartan-ng/helm/sonner';
+import { ThemeService } from './theme/theme';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +12,9 @@ import { HlmToasterImports } from '@spartan-ng/helm/sonner';
 })
 export class App {
   protected readonly title = signal('money-tracker');
+
+  constructor() {
+    // Instantiate the service at startup so the theme is applied app-wide.
+    inject(ThemeService);
+  }
 }
