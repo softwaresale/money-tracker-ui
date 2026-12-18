@@ -3,15 +3,15 @@
     <app-window-summary-view [summary]="summary.value()"></app-window-summary-view>
 }
 @else if (summary.isLoading()) {
-    <div>
+    <div data-slot="summary-loading">
         <hlm-spinner></hlm-spinner>
     </div>
 }
 @else if (summary.error(); as summaryError) {
-    <div>
+    <div data-slot="summary-error">
         <p>{{ summaryError.message }}</p>
     </div>
 }
 @else {
-    <p>Other state encountered</p>
+    <p data-slot="summary-other">Other state encountered</p>
 }

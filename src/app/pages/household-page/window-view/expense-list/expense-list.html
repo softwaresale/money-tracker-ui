@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-1">
     <div class="flex justify-between">
-        <p hlmLead>{{ title() }}</p>
+        <p hlmLead data-slot="expense-list-title">{{ title() }}</p>
         @if (filterContext(); as filterContextSnapshot) {
             <app-expense-list-filter
                 [context]="filterContextSnapshot"
@@ -17,16 +17,16 @@
                     (deleteRequested)="requestExpenseDeletion(expense)"></app-expense-item>
             }
             @empty {
-                <p>No expenses visible.</p>
+                <p data-slot="expense-list-no-visible">No expenses visible.</p>
             }
 
             @if (filteredOutItemCount() > 0) {
-                <p>{{ filteredOutItemCount() }} expenses hidden by filters.</p>
+                <p data-slot="expense-list-hidden-count">{{ filteredOutItemCount() }} expenses hidden by filters.</p>
             }
         </div>
     } @else {
         <div>
-            <p>No {{ title().toLowerCase() }} expenses recorded.</p>
+            <p data-slot="expense-list-empty">No {{ title().toLowerCase() }} expenses recorded.</p>
         </div>
     }
 </div>

@@ -16,9 +16,9 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>{{ userContribution().userTotal | dollarAmount }}</td>
-                    <td>{{ userContribution().userResponsibility | dollarAmount }}</td>
-                    <td>
+                    <td data-slot="user-contribution-total">{{ userContribution().userTotal | dollarAmount }}</td>
+                    <td data-slot="user-contribution-responsibility">{{ userContribution().userResponsibility | dollarAmount }}</td>
+                    <td data-slot="user-contribution-delta">
                         {{ userContribution().userContribution.contribType }}
                         {{ userContribution().userContribution.amount | dollarAmount}}
                     </td>

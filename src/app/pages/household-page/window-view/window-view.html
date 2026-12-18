@@ -2,7 +2,7 @@
 <div class="flex flex-col gap-4">
     
     <div>
-        <span hlmH4>
+        <span hlmH4 data-slot="window-heading">
         @if (paid()) {
             Expenses from {{ expenseWindow().startDate | date }} to {{ expenseWindow().paidDate | date }}
         }
@@ -14,7 +14,7 @@
     
     <div appActionBox>
         <!-- Actions box -->
-         <a hlmBtn variant="default" size="lg" routerLink="settle">
+         <a hlmBtn variant="default" size="lg" routerLink="settle" data-slot="settle-action">
             @if (expenseWindow().paidDate === undefined) {
                 <ng-icon hlmIcon name="settle"></ng-icon>
                 Settle Up
@@ -42,7 +42,7 @@
 
         <div hlmTabsContent="variable" class="flex flex-col gap-4">
             <div appActionBox>
-                <a hlmBtn variant="secondary" routerLink="expense-form" [disabled]="paid()">
+                <a hlmBtn variant="secondary" routerLink="expense-form" data-slot="add-expense-action" [disabled]="paid()">
                     <ng-icon hlmIcon name="add"></ng-icon>
                     Add Expense
                 </a>
@@ -52,7 +52,7 @@
         
         <div hlmTabsContent="fixed" class="flex flex-col gap-4">
             <div appActionBox>
-                <a hlmBtn variant="secondary">
+                <a hlmBtn variant="secondary" data-slot="manage-fixed-expenses-action">
                     <ng-icon hlmIcon name="edit"></ng-icon>
                     Manage Fixed Expenses
                 </a>
