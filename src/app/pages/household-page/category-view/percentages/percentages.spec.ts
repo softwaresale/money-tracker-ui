@@ -14,6 +14,7 @@ describe('Percentages', () => {
 
     fixture = TestBed.createComponent(Percentages);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('percentages', []);
     await fixture.whenStable();
   });
 
