@@ -1,5 +1,4 @@
 import { Directive } from '@angular/core';
-import { HlmButton } from '@spartan-ng/helm/button';
 
 @Directive({
   selector: 'div[appActionBox]',
