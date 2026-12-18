@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { ResolveFn } from '@angular/router';
+import { ExpenseCategory } from '@api-client';
 
 import { categoryResolver } from './category-resolver';
 
 describe('categoryResolver', () => {
-  const executeResolver: ResolveFn<boolean> = (...resolverParameters) => 
+  const executeResolver: ResolveFn<ExpenseCategory> = (...resolverParameters) => 
       TestBed.runInInjectionContext(() => categoryResolver(...resolverParameters));
 
   beforeEach(() => {
